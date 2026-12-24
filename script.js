@@ -32,7 +32,10 @@ const chips = document.querySelectorAll('.fchip');
 const cards = document.querySelectorAll('.card');
 chips.forEach((chip) => {
   chip.addEventListener('click', () => {
-    chips.forEach((c) => c.classList.toggle('active', c === chip));
+    chips.forEach((c) => {
+      c.classList.toggle('active', c === chip);
+      c.setAttribute('aria-pressed', String(c === chip));
+    });
     const filter = chip.dataset.filter;
     cards.forEach((card) => {
       card.classList.toggle('hidden', filter !== 'all' && !card.dataset.tags.split(' ').includes(filter));
